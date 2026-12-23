@@ -3,30 +3,80 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Souleyman Boudouh</title>
+    <title>
+      Souleyman Boudouh — ML Performance &amp; Hardware–Software Co-Design
+    </title>
+    <link rel="canonical" href="https://sou-ly.github.io/" />
     <meta
       name="description"
-      content="Souleyman Boudouh — research on model compression, GPU kernels and robotics. Amazon, ex-AMD, EPFL."
+      content="Souleyman Boudouh, ML performance and hardware–software co-design in Tokyo. LLM quantization, GPU kernels for llama.cpp and inference systems at BlinkToon."
     />
-    <meta property="og:title" content="Souleyman Boudouh" />
+    <meta
+      property="og:title"
+      content="Souleyman Boudouh — ML Performance &amp; Hardware–Software Co-Design"
+    />
+    <meta
+      property="og:description"
+      content="Souleyman Boudouh, ML performance and hardware–software co-design in Tokyo. LLM quantization, GPU kernels for llama.cpp and inference systems at BlinkToon."
+    />
+    <meta property="og:url" content="https://sou-ly.github.io/" />
     <meta
       property="og:image"
       content="https://sou-ly.github.io/assets/preview.png"
     />
-    <link rel="stylesheet" href="style.css?v=4" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://sou-ly.github.io/",
+        "mainEntity": {
+          "@type": "Person",
+          "@id": "https://sou-ly.github.io/#souley",
+          "name": "Souleyman Boudouh",
+          "alternateName": "Sou-ly",
+          "url": "https://sou-ly.github.io/",
+          "image": "https://sou-ly.github.io/assets/profile.jpg",
+          "jobTitle": "Systems Engineer",
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "EPFL"
+          },
+          "sameAs": [
+            "https://github.com/Sou-ly",
+            "https://www.linkedin.com/in/souleyman-boudouh-8903b8235",
+            "https://scholar.google.com/citations?user=BFx_SS8AAAAJ"
+          ],
+          "knowsAbout": [
+            "ML performance",
+            "Hardware-software co-design",
+            "Neural network quantization",
+            "GPU programming",
+            "Robot motion planning"
+          ]
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="style.css?v=6" />
   </head>
   <body>
     <header id="top">
-      <img class="portrait" src="assets/profile.jpg" width="144" height="192" alt="Souleyman Boudouh" />
+      <img
+        class="portrait"
+        src="assets/profile.jpg"
+        width="144"
+        height="192"
+        alt="Souleyman Boudouh"
+      />
       <h1>Souleyman Boudouh</h1>
       <p class="role">
         <strong>Amazon</strong>
         <span>·</span> ex-AMD <span>·</span> EPFL
       </p>
       <p class="bio">
-        I’m a systems engineer in Tokyo. At Mujin, I work on motion planning for
-        industrial robots. My research asks how far we can compress a neural
-        network and which weights deserve the extra bits.
+        I work on ML performance and hardware–software co-design in Tokyo. I
+        study which channels in a language model need an extra bit of precision
+        and write Metal kernels for llama.cpp on Apple Silicon. At Mujin, I
+        optimize C++ motion planning for industrial robots.
       </p>
       <nav id="contact" aria-label="Contact and profiles">
         <a href="mailto:sou.bdh74@gmail.com">Email</a>
@@ -37,7 +87,7 @@
         <a href="https://linkedin.com/in/souleyman-boudouh-8903b8235"
           >LinkedIn</a
         >
-        <a href="assets/souleyman-boudouh.pdf?v=2">Résumé</a>
+        <a href="assets/souleyman-boudouh.pdf?v=3">Résumé</a>
       </nav>
     </header>
     <main>
@@ -53,7 +103,7 @@
           /></a>
           <div>
             <h3>
-              <a href="assets/quota.pdf"
+              <a href="papers/quota/"
                 >QUOTA: Quantization of Output Channels via Teacher-Distilled
                 Allocation</a
               >
@@ -64,12 +114,14 @@
             </p>
             <p class="venue">AAAI 2027 · Accepted, main technical track</p>
             <p>
-              At 2.2 bits per weight, QUOTA recovers a median of 78% of the
-              accuracy gap between 2-bit and 3-bit models across 20 Qwen3
+              QUOTA learns which output channels need an extra bit. At a nominal
+              budget of 2.2 bits per weight, it recovered a median 78% of the
+              accuracy lost going from 3 to 2 bits across 20 Qwen3
               configurations.
             </p>
             <div class="links">
-              <a href="assets/quota.pdf" aria-label="QUOTA paper PDF">PDF</a
+              <a href="papers/quota/">Abstract</a
+              ><a href="assets/quota.pdf" aria-label="QUOTA paper PDF">PDF</a
               ><a href="https://github.com/Sou-ly/QUOTA">Code</a>
             </div>
           </div>
@@ -84,7 +136,7 @@
           /></a>
           <div>
             <h3>
-              <a href="assets/bit-allocation.pdf"
+              <a href="papers/bit-allocation/"
                 >Constrained bit allocation for neural networks</a
               >
             </h3>
@@ -95,11 +147,14 @@
               MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
             </p>
             <p>
-              We choose the precision of each layer in a single optimization
-              run, with the chip’s memory budget as an explicit constraint.
+              We used an interior-point solver to choose each layer’s precision
+              in a single run. On Llama, Gemma and Qwen models, we could target
+              budgets such as 4.25 bits per weight with as few as 128
+              calibration samples.
             </p>
             <div class="links">
-              <a
+              <a href="papers/bit-allocation/">Abstract</a
+              ><a
                 href="assets/bit-allocation.pdf"
                 aria-label="Constrained bit allocation paper PDF"
                 >PDF</a
@@ -117,14 +172,21 @@
             >
           </dt>
           <dd>
-            I rewrote 2D convolution as a matrix multiplication on Apple’s GPU
-            matrix units. The kernel ran up to 18× faster on an M5. I also added
-            depthwise convolution support for Metal.
+            I rewrote the Metal kernel for 2D convolution using Apple’s GPU
+            matrix units. On an M5, the kernel ran up to 18× faster. A developer
+            who shipped the change
+            <a
+              href="https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
+              >timed decoding an 87-second song</a
+            >
+            on an M5 Max. With ACE-Step, the time fell from 6.96 seconds using
+            im2col to 2.46 seconds with my kernel, including model load. I also
+            added depthwise convolution support.
             <div class="links">
               <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-                >PR #28069</a
+                >Merged PR #28069</a
               ><a href="https://github.com/ggml-org/llama.cpp/pull/21565"
-                >PR #21565</a
+                >Merged PR #21565</a
               >
             </div>
           </dd>
@@ -139,7 +201,7 @@
             supports inside it.
             <div class="links">
               <a href="https://github.com/rdiankov/openrave/pull/1584"
-                >PR #1584</a
+                >Merged PR #1584</a
               >
             </div>
           </dd>
@@ -149,7 +211,10 @@
         <h2>Personal projects</h2>
         <dl>
           <dt><a href="https://github.com/Sou-ly/tinyC">tinyC</a></dt>
-          <dd>A C compiler written in C that emits x86-64 assembly.</dd>
+          <dd>
+            A C compiler written in C. It parses and type-checks the source,
+            builds an intermediate representation and emits x86-64 assembly.
+          </dd>
           <dt><a href="https://github.com/Sou-ly/microgpt">microgpt</a></dt>
           <dd>
             A small GPT implementation in C++ with its own tensor library and
@@ -164,19 +229,42 @@
         </dl>
       </section>
       <section id="experience">
-        <h2>Experience &amp; education</h2>
+        <h2>Experience</h2>
         <dl>
           <dt>Amazon</dt>
-          <dd>
-            Systems Software Engineer, Core Search · Tokyo, January
-            2027
-          </dd>
+          <dd>Systems Software Engineer, Core Search · Tokyo, January 2027</dd>
           <dt>Mujin</dt>
-          <dd>Robotics System Engineer · Tokyo, 2024 and 2026</dd>
-          <dt>MBZUAI</dt>
-          <dd>Machine Learning Research Assistant · Abu Dhabi, 2025</dd>
+          <dd>
+            Robotics System Engineer · Tokyo, 2024 and 2026<br />I doubled
+            packing throughput by improving memory locality in the C++ planner
+            and led work on multimodal inference on NVIDIA GPUs.
+          </dd>
           <dt>AMD</dt>
-          <dd>AI Hardware Research Intern · Dublin, 2023</dd>
+          <dd>
+            AI Hardware Research Intern · Dublin, 2023<br />I tested
+            low-precision formats on language models up to 70B parameters and
+            developed a method to allocate bits across layers under a chip’s
+            memory limit.
+          </dd>
+        </dl>
+        <h2>Startup experience</h2>
+        <dl>
+          <dt>
+            <a
+              href="https://apps.apple.com/us/app/blinktoon-animated-bl-comics/id6636547547"
+              >BlinkToon</a
+            >
+          </dt>
+          <dd>
+            Founding Engineer · November 2024 – December 2025<br />As one of
+            three engineers, I fine-tuned image and video diffusion models and
+            deployed quantized inference to reduce GPU costs. We grew the
+            animated comics app from zero to over 100,000 monthly active users
+            by the time I left.
+          </dd>
+        </dl>
+        <h2>Education</h2>
+        <dl>
           <dt>EPFL</dt>
           <dd>
             MSc in Computer Science with a minor in Physics, 2026<br />BSc in
@@ -187,7 +275,7 @@
     </main>
     <footer>
       <a href="mailto:sou.bdh74@gmail.com">sou.bdh74@gmail.com</a
-      ><a href="assets/souleyman-boudouh.pdf?v=2" download
+      ><a href="assets/souleyman-boudouh.pdf?v=3" download
         >Download résumé (PDF)</a
       >
     </footer>

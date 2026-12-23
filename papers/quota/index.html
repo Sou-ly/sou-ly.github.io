@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation
+    </title>
+    <link rel="canonical" href="https://sou-ly.github.io/papers/quota/" />
+    <meta
+      name="description"
+      content="QUOTA learns how to distribute a fixed precision budget across output channels in large language models using a full-precision teacher."
+    />
+    <meta
+      property="og:title"
+      content="QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation"
+    />
+    <meta
+      property="og:description"
+      content="QUOTA learns how to distribute a fixed precision budget across output channels in large language models using a full-precision teacher."
+    />
+    <meta property="og:url" content="https://sou-ly.github.io/papers/quota/" />
+    <meta
+      property="og:image"
+      content="https://sou-ly.github.io/assets/preview.png"
+    />
+    <meta
+      name="citation_title"
+      content="QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation"
+    />
+    <meta name="citation_author" content="Souleyman Boudouh" />
+    <meta name="citation_author" content="Simla Burcu Harma" />
+    <meta name="citation_author" content="Alireza Khodamoradi" />
+    <meta name="citation_author" content="Abdulrahman Mahmoud" />
+    <meta name="citation_author" content="Songheng Yin" />
+    <meta name="citation_author" content="Kristof Denolf" />
+    <meta name="citation_author" content="Babak Falsafi" />
+    <meta name="citation_publication_date" content="2027" />
+    <meta
+      name="citation_conference_title"
+      content="AAAI Conference on Artificial Intelligence"
+    />
+    <meta
+      name="citation_pdf_url"
+      content="https://sou-ly.github.io/assets/quota.pdf"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation",
+        "headline": "QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation",
+        "url": "https://sou-ly.github.io/papers/quota/",
+        "abstract": "Post-training quantization preserves much of the accuracy of large language models at 3 bits per weight. However, accuracy often drops substantially at 2 bits. We investigate how much of this loss we can recover by allocating additional bits to the output channels most sensitive to quantization. In this paper, we present QUOTA (Quantization of Output Channels via Teacher-Distilled Allocation), a method that learns a bit-width for each output channel under a user-specified budget. We run an existing post-training quantizer once per bit-width. Using 128 calibration sequences, we learn which version of each output channel to retain. Our objective is to minimize the KL divergence between the next-token distributions of the full-precision and quantized models. We keep the weights fixed throughout the search and enforce the budget when exporting the model. We evaluate QUOTA using four quantizers on five Qwen3 models ranging from 0.6B to 32B parameters. At a budget of 2.2 bits per weight, QUOTA recovers a median of 78% of the zero-shot accuracy lost when reducing the precision from 3 to 2 bits. On Llama-2 and Llama-3, QUOTA achieves lower WikiText-2 perplexity and higher zero-shot accuracy than SliM-LLM and AMQ at every budget evaluated. At 2.1 bits per weight, our fused kernels achieve 1.15–1.56× the decoding throughput of FP16 for single-sequence inference.",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Souleyman Boudouh",
+            "@id": "https://sou-ly.github.io/#souley",
+            "url": "https://sou-ly.github.io/"
+          },
+          {
+            "@type": "Person",
+            "name": "Simla Burcu Harma"
+          },
+          {
+            "@type": "Person",
+            "name": "Alireza Khodamoradi"
+          },
+          {
+            "@type": "Person",
+            "name": "Abdulrahman Mahmoud"
+          },
+          {
+            "@type": "Person",
+            "name": "Songheng Yin"
+          },
+          {
+            "@type": "Person",
+            "name": "Kristof Denolf"
+          },
+          {
+            "@type": "Person",
+            "name": "Babak Falsafi"
+          }
+        ],
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://sou-ly.github.io/assets/quota.pdf",
+          "encodingFormat": "application/pdf"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css?v=6" />
+  </head>
+  <body class="publication">
+    <a href="../../#papers">← Souleyman Boudouh / Papers</a>
+    <main>
+      <h1>
+        QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation
+      </h1>
+      <p>
+        Souleyman Boudouh, Simla Burcu Harma, Alireza Khodamoradi, Abdulrahman
+        Mahmoud, Songheng Yin, Kristof Denolf, Babak Falsafi
+      </p>
+      <p class="venue">AAAI 2027 · Accepted, main technical track</p>
+      <nav>
+        <a href="../../assets/quota.pdf">Read PDF</a
+        ><a href="https://github.com/Sou-ly/QUOTA">Code and benchmarks</a>
+      </nav>
+      <section>
+        <h2>Abstract</h2>
+        <p>
+          Post-training quantization preserves much of the accuracy of large
+          language models at 3 bits per weight. However, accuracy often drops
+          substantially at 2 bits. We investigate how much of this loss we can
+          recover by allocating additional bits to the output channels most
+          sensitive to quantization. In this paper, we present QUOTA
+          (Quantization of Output Channels via Teacher-Distilled Allocation), a
+          method that learns a bit-width for each output channel under a
+          user-specified budget. We run an existing post-training quantizer once
+          per bit-width. Using 128 calibration sequences, we learn which version
+          of each output channel to retain. Our objective is to minimize the KL
+          divergence between the next-token distributions of the full-precision
+          and quantized models. We keep the weights fixed throughout the search
+          and enforce the budget when exporting the model. We evaluate QUOTA
+          using four quantizers on five Qwen3 models ranging from 0.6B to 32B
+          parameters. At a budget of 2.2 bits per weight, QUOTA recovers a
+          median of 78% of the zero-shot accuracy lost when reducing the
+          precision from 3 to 2 bits. On Llama-2 and Llama-3, QUOTA achieves
+          lower WikiText-2 perplexity and higher zero-shot accuracy than
+          SliM-LLM and AMQ at every budget evaluated. At 2.1 bits per weight,
+          our fused kernels achieve 1.15–1.56× the decoding throughput of FP16
+          for single-sequence inference.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>

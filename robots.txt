@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sou-ly.github.io/sitemap.xml

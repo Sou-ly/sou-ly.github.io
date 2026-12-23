@@ -233,3 +233,22 @@ header {
     font-size: 13px;
   }
 }
+.publication {
+  max-width: 790px;
+}
+.publication h1 {
+  margin: 36px 0 16px;
+  font-size: clamp(30px, 5vw, 44px);
+  text-wrap: balance;
+  max-width: none;
+}
+.publication .venue {
+  margin-top: 8px;
+}
+.publication section p {
+  margin-top: 20px;
+  line-height: 1.8;
+}
+#experience dl + h2 {
+  margin-top: 40px;
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Constrained bit allocation for neural networks</title>
+    <link
+      rel="canonical"
+      href="https://sou-ly.github.io/papers/bit-allocation/"
+    />
+    <meta
+      name="description"
+      content="Mixed-precision quantization under explicit hardware budgets using interior-point optimization. Experiments on Llama, Gemma and Qwen."
+    />
+    <meta
+      property="og:title"
+      content="Constrained bit allocation for neural networks"
+    />
+    <meta
+      property="og:description"
+      content="Mixed-precision quantization under explicit hardware budgets using interior-point optimization. Experiments on Llama, Gemma and Qwen."
+    />
+    <meta
+      property="og:url"
+      content="https://sou-ly.github.io/papers/bit-allocation/"
+    />
+    <meta
+      property="og:image"
+      content="https://sou-ly.github.io/assets/preview.png"
+    />
+    <meta
+      name="citation_title"
+      content="Constrained bit allocation for neural networks"
+    />
+    <meta name="citation_author" content="Souleyman Boudouh" />
+    <meta name="citation_author" content="Simla Burcu Harma" />
+    <meta name="citation_author" content="Abdulrahman Mahmoud" />
+    <meta name="citation_author" content="Babak Falsafi" />
+    <meta name="citation_publication_date" content="2025" />
+    <meta
+      name="citation_conference_title"
+      content="MLArchSys Workshop at ISCA"
+    />
+    <meta
+      name="citation_pdf_url"
+      content="https://sou-ly.github.io/assets/bit-allocation.pdf"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ScholarlyArticle",
+        "name": "Constrained bit allocation for neural networks",
+        "headline": "Constrained bit allocation for neural networks",
+        "url": "https://sou-ly.github.io/papers/bit-allocation/",
+        "abstract": "The increasing complexity of deep neural networks (DNNs) necessitates effective model compression to reduce their computational and memory footprints for deployment on resource-constrained hardware. Layer-wise bit allocation is a prominent compression method shown to significantly reduce DNN footprints while preserving model accuracy. However, how best to incorporate hardware constraints within the allocation search remains a key question, as many tacitly assume constraints can be adequately handled via soft penalties or heuristics, often failing to guarantee feasibility or optimality. In this paper, we explore a reformulation of the bit allocation problem as an explicit constrained optimization problem, solved using interior-point methods within a NAS-based framework, notably requiring only minimal calibration data (as few as 128 samples). We corroborate this approach with experiments spanning transformer architectures (Llama, Gemma, Qwen; 500M-3B parameters), evaluating performance with MXFP formats. We show that this constrained formulation not only allows us to achieve significantly finer resolution in compression ratios compared to the discrete steps offered by uniform MXFP application (e.g., 4.25, 6.25, 8.25 bits), but also demonstrates that explicitly satisfying hardware budgets while optimizing for accuracy consistently outperforms uniform allocation methods, improving performance by up to several standard deviations in some cases, especially under strict resource limits. Our findings extend to the efficient deployment of large models in resource-constrained compute platforms, offering insights into best practices for applying bit allocation to maximize hardware resource efficiency without unduly compromising accuracy.",
+        "author": [
+          {
+            "@type": "Person",
+            "name": "Souleyman Boudouh",
+            "@id": "https://sou-ly.github.io/#souley",
+            "url": "https://sou-ly.github.io/"
+          },
+          {
+            "@type": "Person",
+            "name": "Simla Burcu Harma"
+          },
+          {
+            "@type": "Person",
+            "name": "Abdulrahman Mahmoud"
+          },
+          {
+            "@type": "Person",
+            "name": "Babak Falsafi"
+          }
+        ],
+        "encoding": {
+          "@type": "MediaObject",
+          "contentUrl": "https://sou-ly.github.io/assets/bit-allocation.pdf",
+          "encodingFormat": "application/pdf"
+        },
+        "datePublished": "2025"
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css?v=6" />
+  </head>
+  <body class="publication">
+    <a href="../../#papers">← Souleyman Boudouh / Papers</a>
+    <main>
+      <h1>Constrained bit allocation for neural networks</h1>
+      <p>
+        Souleyman Boudouh, Simla Burcu Harma, Abdulrahman Mahmoud, Babak Falsafi
+      </p>
+      <p class="venue">
+        MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
+      </p>
+      <nav><a href="../../assets/bit-allocation.pdf">Read PDF</a></nav>
+      <section>
+        <h2>Abstract</h2>
+        <p>
+          The increasing complexity of deep neural networks (DNNs) necessitates
+          effective model compression to reduce their computational and memory
+          footprints for deployment on resource-constrained hardware. Layer-wise
+          bit allocation is a prominent compression method shown to
+          significantly reduce DNN footprints while preserving model accuracy.
+          However, how best to incorporate hardware constraints within the
+          allocation search remains a key question, as many tacitly assume
+          constraints can be adequately handled via soft penalties or
+          heuristics, often failing to guarantee feasibility or optimality. In
+          this paper, we explore a reformulation of the bit allocation problem
+          as an explicit constrained optimization problem, solved using
+          interior-point methods within a NAS-based framework, notably requiring
+          only minimal calibration data (as few as 128 samples). We corroborate
+          this approach with experiments spanning transformer architectures
+          (Llama, Gemma, Qwen; 500M-3B parameters), evaluating performance with
+          MXFP formats. We show that this constrained formulation not only
+          allows us to achieve significantly finer resolution in compression
+          ratios compared to the discrete steps offered by uniform MXFP
+          application (e.g., 4.25, 6.25, 8.25 bits), but also demonstrates that
+          explicitly satisfying hardware budgets while optimizing for accuracy
+          consistently outperforms uniform allocation methods, improving
+          performance by up to several standard deviations in some cases,
+          especially under strict resource limits. Our findings extend to the
+          efficient deployment of large models in resource-constrained compute
+          platforms, offering insights into best practices for applying bit
+          allocation to maximize hardware resource efficiency without unduly
+          compromising accuracy.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
