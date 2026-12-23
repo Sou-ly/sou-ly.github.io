@@ -203,7 +203,10 @@
               >#28069</a
             >
           </dt>
-          <dd>Optimized Metal 2D convolution, up to 18× faster on Apple M5.</dd>
+          <dd>
+            Optimized the 2D convolution GPU kernel for Apple Silicon, up to 18×
+            faster on M5.
+          </dd>
           <dt>
             llama.cpp
             <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
@@ -211,14 +214,16 @@
             >
           </dt>
           <dd>
-            Added Metal depthwise convolution, 2.5–329× faster than the M5 CPU.
+            Wrote an Apple GPU kernel for depthwise convolution, 2.5–329× faster
+            than the M5 CPU.
           </dd>
           <dt>
             OpenRAVE
             <a href="https://github.com/rdiankov/openrave/pull/1584">#1584</a>
           </dt>
           <dd>
-            Extended the robotics framework to model packing racks without a solid floor.
+            Extended the robotics framework to model packing racks without a
+            solid floor.
           </dd>
         </dl>
       </section>
