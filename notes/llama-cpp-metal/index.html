@@ -51,17 +51,35 @@
         ]
       }
     </script>
-    <link rel="stylesheet" href="../../style.css?v=7" />
+    <link rel="stylesheet" href="../../style.css?v=8" />
   </head>
   <body class="publication note">
     <a href="../../#work">← Souleyman Boudouh / Open source</a>
     <main>
-      <h1>Optimizing 2D convolution in llama.cpp on Apple Silicon</h1>
+      <h1>What does a song look like to a GPU?</h1>
       <p>
-        <strong>Three 87-second songs decoded in 1.9 seconds.</strong> On an
-        Apple M5 Max, the same ACE-Step workload had taken 25.3 seconds with the
-        old direct convolution kernel. But the code people were actually using
-        took 6.3 seconds. That was the time to beat.
+        I’d been working on a faster way to apply filters to images in
+        llama.cpp. Then Pascal, an engineer at Hugging Face, posted a benchmark
+        for <strong>three songs</strong>.
+      </p>
+      <p>
+        He was working on ACE-Step, a model that generates music. Its decoder
+        turns a sequence of numbers into an audio waveform. Much of the work
+        involves sliding a filter along that sequence, a step called
+        one-dimensional convolution.
+      </p>
+      <p>
+        To use code written for two-dimensional images, Pascal treated the
+        sequence as a picture one pixel high. The filter could then slide from
+        left to right along the entire song.
+      </p>
+      <p>
+        On an Apple M5 Max, the old direct convolution kernel took 25.3 seconds
+        to decode three 87-second songs. Pascal was about to rewrite it himself
+        when he found
+        <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+          >my pull request</a
+        >. With my kernel the same job took <strong>1.9 seconds</strong>.
       </p>
       <figure>
         <figcaption>
@@ -85,61 +103,75 @@
         >
       </figure>
       <p>
-        Against the faster alternative, the new kernel was
-        <strong>3.3× faster</strong>. Pascal checked the output against a 32-bit
-        floating-point reference and reported the same precision. He later
+        Pascal checked the audio decoder against a reference calculation in
+        32-bit precision. He reported the same precision as before and
         <a
           href="https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
-          >shipped the change in his audio projects</a
+          >shipped the kernel in his audio projects</a
         >.
       </p>
       <section>
-        <h2>Where the time goes</h2>
+        <h2>How many copies of a pixel do you need?</h2>
         <p>
-          To compute one output pixel, a convolution reads a small window of
-          neighboring input values. Move over one pixel and much of that window
-          is the same. The im2col approach copies those overlapping windows into
-          a temporary matrix so the GPU can multiply them by the filters.
+          Take a greyscale photograph and replace each pixel with the average of
+          its value and those of its eight neighbours. You’ve just blurred the
+          photograph. You’ve also done a 2D convolution.
         </p>
         <p>
-          I kept the matrix multiplication and changed where the temporary data
-          lives. Each Metal threadgroup gathers the inputs for its own tile
-          directly into shared memory. The GPU’s SIMD-group matrix instructions
-          multiply that tile by the weights. There’s no need to write out a full
-          matrix of overlapping windows first.
+          Move one pixel to the right and six of the nine values are the same. A
+          common technique called <em>im2col</em> copies all nine into a fresh
+          column anyway. For a 12-megapixel photograph, that’s about 108 million
+          numbers before you’ve blurred a single pixel.
         </p>
         <p>
-          I used 16-bit inputs and accumulated the sums in 32 bits. For 32 or
-          fewer output channels, I switched the tile from 64 channels by 32
-          pixels to 32 channels by 64 pixels. That lets the same threadgroup
-          cover more pixels when there are fewer filters to apply.
+          Why make all those copies? With the pixels arranged in columns, I can
+          multiply the whole matrix by a row of nine weights, each equal to 1/9.
+          That gives me the blurred image. If I want to apply another 63
+          filters, I just add 63 rows of weights. Apple’s GPU has hardware that
+          can do this matrix multiplication very quickly.
+        </p>
+        <p>
+          I wanted to use that hardware without writing 108 million numbers to
+          memory and reading them all back again.
+        </p>
+        <p>
+          In the
+          <a href="https://github.com/ggml-org/llama.cpp/pull/28069/files"
+            >Metal code</a
+          >, a group of threads gathers the columns for 32 pixels in a small
+          area of memory the threads share. It multiplies them by the rows for
+          64 filters. By the time I need the next 32 columns I’m free to write
+          over the previous ones.
+        </p>
+        <p>
+          For 32 filters or fewer, I swap the dimensions and process 64 pixels
+          at a time.
         </p>
       </section>
       <section>
-        <h2>Why the pull request says 18×</h2>
+        <h2>Running the kernel benchmarks</h2>
         <p>
-          My
+          I timed the convolution on an Apple M5 with
+          <code>test-backend-ops</code>, the benchmark tool that comes with
+          llama.cpp. You can see the
           <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-            >Apple M5 tests</a
+            >input sizes and timings for each test</a
           >
-          timed a single convolution against the old direct kernel. Speedups
-          ranged from 2.2× to about 18× depending on the input and filter
-          shapes. The audio test above measured a whole decoder on an M5 Max.
-          The two figures answer different questions.
+          in the pull request.
         </p>
         <p>
-          To repeat the kernel comparison, build llama.cpp with Metal on Apple
-          Silicon at baseline commit
+          To repeat the tests, build llama.cpp with Metal at
           <a href="https://github.com/ggml-org/llama.cpp/commit/9723942ad"
-            >9723942ad</a
+            >commit 9723942ad</a
           >
           and again with
           <a href="https://github.com/ggml-org/llama.cpp/pull/28069/files"
-            >PR #28069</a
-          >. Use the same machine and build settings for both runs.
+            >my changes</a
+          >. Run these commands in each build’s binary directory on the same
+          Mac. The first checks the answers and the second measures the time.
         </p>
-        <pre><code>test-backend-ops test -b MTL0 -o CONV_2D
-test-backend-ops perf -b MTL0 -o CONV_2D</code></pre>
+        <pre><code>./test-backend-ops test -b MTL0 -o CONV_2D
+./test-backend-ops perf -b MTL0 -o CONV_2D</code></pre>
       </section>
     </main>
     <footer>

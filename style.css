@@ -326,3 +326,11 @@ small {
     margin-top: 6px;
   }
 }
+.publication .summary {
+  margin-top: 28px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.note h2:not(:first-child) {
+  margin-top: 34px;
+}
