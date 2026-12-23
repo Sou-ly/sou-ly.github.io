@@ -140,11 +140,12 @@
             </p>
             <p class="venue">AAAI 2027 · In collaboration with AMD</p>
             <p>
-              We learned a bit-width for each output channel by minimizing the
-              KL divergence between the full-precision and quantized models’
-              next-token distributions. At 2.2 bits per weight, QUOTA recovered
-              a median of 78% of the zero-shot accuracy lost from 3-bit to 2-bit
-              quantization across five Qwen3 models and four quantizers.
+              We developed QUOTA to assign a bit-width to each output channel.
+              It minimizes the KL divergence between the full-precision and
+              quantized models’ next-token distributions. At 2.2 bits per
+              weight, QUOTA recovered a median of 78% of the zero-shot accuracy
+              lost from 3-bit to 2-bit quantization across five Qwen3 models and
+              four quantizers.
             </p>
             <div class="links">
               <a href="papers/quota/">Abstract</a
@@ -177,11 +178,11 @@
               MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
             </p>
             <p>
-              We used an interior-point method to select an MXFP format for each
-              layer under an explicit memory constraint. With a budget of 4.5
-              bits per weight, Gemma-2B and Gemma-3-1B-it nearly matched the
-              zero-shot LAMBADA accuracy of uniform MXFP6 (6.25 bits per
-              weight).
+              We built a mixed-precision optimizer that selects an MXFP format
+              for each layer under a fixed memory budget using an interior-point
+              method. With a budget of 4.5 bits per weight, Gemma-2B and
+              Gemma-3-1B-it nearly matched the zero-shot LAMBADA accuracy of
+              uniform MXFP6 (6.25 bits per weight).
             </p>
             <div class="links">
               <a href="papers/bit-allocation/">Abstract</a

@@ -112,8 +112,8 @@
         We quantized the model once per candidate bit-width and froze the
         resulting weights. On 128 calibration sequences, we optimized
         per-channel gates to minimize next-token KL divergence from the
-        full-precision teacher. We used an augmented Lagrangian to control the
-        average bit-width during training and enforced the budget at export.
+        full-precision teacher. We controlled the average bit-width during
+        training with an augmented Lagrangian and enforced the budget at export.
       </p>
       <section>
         <h2>Abstract</h2>
