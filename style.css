@@ -210,3 +210,31 @@ footer {
     margin-top: 35px;
   }
 }
+header {
+  display: flow-root;
+}
+.portrait {
+  float: right;
+  width: clamp(112px, 17vw, 144px);
+  height: auto;
+  margin: 6px 0 10px 36px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .portrait {
+    width: clamp(72px, 18vw, 106px);
+    margin: 3px 0 10px 16px;
+  }
+  .bio {
+    clear: both;
+  }
+}
+@media (max-width: 540px) {
+  h1 {
+    font-size: clamp(25px, 6.55vw, 36px);
+  }
+  .role {
+    font-size: 13px;
+  }
+}
