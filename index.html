@@ -85,9 +85,9 @@
         <span>·</span> ex-AMD <span>·</span> EPFL
       </p>
       <p class="bio">
-        ACE-Step decoded <strong>three songs in 1.9 seconds</strong> on an Apple
-        M5 Max with my GPU kernel in llama.cpp. The previous direct convolution
-        kernel took 25.3 seconds.
+        ACE-Step decoded three songs in 1.9 seconds on an Apple M5 Max with my
+        GPU kernel in llama.cpp. The previous direct convolution kernel took
+        25.3 seconds.
         <a
           href="https://github.com/ggml-org/llama.cpp/pull/28069#pullrequestreview-5935191175"
           >Pascal, an engineer at Hugging Face</a
@@ -136,15 +136,13 @@
               <strong>S. Boudouh</strong>, S. B. Harma, A. Khodamoradi, A.
               Mahmoud, S. Yin, K. Denolf, B. Falsafi
             </p>
-            <p class="venue">
-              AAAI 2027 · In collaboration with AMD
-            </p>
+            <p class="venue">AAAI 2027 · In collaboration with AMD</p>
             <p>
-              <strong>We recovered 78% of the accuracy lost</strong> going from
-              3 to 2 bits per weight. At 2.2 bits per weight, we could afford to
-              give one weight in five an extra bit. We used the original model’s
-              predictions to decide which groups of weights needed it most. The
-              78% is the median across five Qwen3 models and four quantizers.
+              We recovered 78% of the accuracy lost going from 3 to 2 bits per
+              weight. At 2.2 bits per weight, we could afford to give one weight
+              in five an extra bit. We used the original model’s predictions to
+              decide which groups of weights needed it most. The 78% is the
+              median across five Qwen3 models and four quantizers.
             </p>
             <div class="links">
               <a href="papers/quota/">Abstract</a
@@ -177,11 +175,11 @@
               MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
             </p>
             <p>
-              <strong>4.5 bits per weight</strong> got us almost the same
-              accuracy as 6.25 on two of Google’s Gemma models. The task was to
-              guess the last word of a passage. Instead of giving every layer
-              the same number of bits, we gave a solver the chip’s memory limit
-              and let it choose the precision of each layer.
+              4.5 bits per weight got us almost the same accuracy as 6.25 on two
+              of Google’s Gemma models. The task was to guess the last word of a
+              passage. Instead of giving every layer the same number of bits, we
+              gave a solver the chip’s memory limit and let it choose the
+              precision of each layer.
             </p>
             <div class="links">
               <a href="papers/bit-allocation/">Abstract</a
@@ -203,22 +201,29 @@
             >
           </dt>
           <dd>
-            <strong
-              >Up to
-              <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-                >18× faster 2D convolution</a
-              >
-              on Apple M5.</strong
-            >
-            I rewrote the Metal code that slides a filter over an image. The
-            trick was to let the GPU multiply matrices without ever storing the
-            whole image as a matrix of overlapping patches.
+            Up to 18× faster 2D convolution on Apple M5. I rewrote the Metal
+            kernel to process small groups of pixels at a time, so the GPU no
+            longer needs to store a full matrix of overlapping image patches.
             <div class="links">
-              <a href="notes/llama-cpp-metal/">How the kernel works</a
-              ><a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-                >M5 benchmarks</a
-              ><a href="https://github.com/ggml-org/llama.cpp/pull/21565"
-                >Depthwise convolution</a
+              <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+                >Merged PR #28069 and benchmarks</a
+              >
+              <a href="notes/llama-cpp-metal/">How the kernel works</a>
+            </div>
+          </dd>
+          <dt>
+            <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
+              >llama.cpp</a
+            >
+          </dt>
+          <dd>
+            2.5× to 329× faster than the CPU in my Apple M5 benchmarks. I added
+            Metal support for depthwise convolution, an operation that applies a
+            separate filter to each input channel in models such as MobileNet
+            and EfficientNet.
+            <div class="links">
+              <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
+                >Merged PR #21565 and benchmarks</a
               >
             </div>
           </dd>
@@ -271,21 +276,19 @@
           <dd>Systems Software Engineer, Core Search · Tokyo, January 2027</dd>
           <dt>Mujin</dt>
           <dd>
-            <strong
-              >I doubled the throughput of our robot packing planner</strong
-            >
-            by reorganizing its C++ data structures so the CPU could keep more
-            of the data it needed in cache. I also led the work on running
+            I doubled the throughput of our robot packing planner by
+            reorganizing its C++ data structures so the CPU could keep more of
+            the data it needed in cache. I also led the work on running
             multimodal models on the robots’ NVIDIA GPUs.<small
               >Robotics System Engineer · Tokyo, 2024 and 2026</small
             >
           </dd>
           <dt>AMD</dt>
           <dd>
-            <strong>I cut model size by up to 82%</strong> while keeping over
-            99.5% of the original accuracy. I tested language models with up to
-            70 billion parameters. Some layers tolerated much more rounding than
-            others, so I gave each layer its own precision.<small
+            I cut model size by up to 82% while keeping over 99.5% of the
+            original accuracy. I tested language models with up to 70 billion
+            parameters. Some layers tolerated much more rounding than others, so
+            I gave each layer its own precision.<small
               >AI Hardware Research Intern · Dublin, 2023</small
             >
           </dd>
@@ -299,13 +302,10 @@
             >
           </dt>
           <dd>
-            <strong
-              >We grew BlinkToon from zero to over 100,000 monthly active
-              users</strong
-            >
-            by the time I left. I was one of three engineers building the
-            animated comics app. I fine-tuned image and video diffusion models
-            in PyTorch, then ran them at lower precision to cut GPU costs.<small
+            We grew BlinkToon from zero to over 100,000 monthly active users by
+            the time I left. I was one of three engineers building the animated
+            comics app. I fine-tuned image and video diffusion models in
+            PyTorch, then ran them at lower precision to cut GPU costs.<small
               >Founding Engineer · November 2024 – December 2025</small
             >
           </dd>
