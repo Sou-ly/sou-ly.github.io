@@ -59,8 +59,8 @@
       <h1>What does a song look like to a GPU?</h1>
       <p>
         I’d been working on a faster way to apply filters to images in
-        llama.cpp. Then Pascal, an engineer at Hugging Face, posted a benchmark
-        for three songs.
+        llama.cpp. Then a Hugging Face engineer posted a benchmark for three
+        songs.
       </p>
       <p>
         He was working on ACE-Step, a model that generates music. Its decoder
@@ -69,14 +69,14 @@
         one-dimensional convolution.
       </p>
       <p>
-        To use code written for two-dimensional images, Pascal treated the
-        sequence as a picture one pixel high. The filter could then slide from
-        left to right along the entire song.
+        To use code written for two-dimensional images, he treated the sequence
+        as a picture one pixel high. The filter could then slide from left to
+        right along the entire song.
       </p>
       <p>
         On an Apple M5 Max, the old direct convolution kernel took 25.3 seconds
-        to decode three 87-second songs. Pascal was about to rewrite it himself
-        when he found
+        to decode three 87-second songs. He was about to rewrite it himself when
+        he found
         <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
           >my pull request</a
         >. With my kernel the same job took 1.9 seconds.
@@ -92,10 +92,7 @@
           <span>My Metal kernel</span><i style="--value: 7.51%"></i><b>1.9 s</b>
         </div>
         <small
-          >Measured by
-          <a href="https://github.com/ServeurpersoCom"
-            >Pascal, a Hugging Face engineer</a
-          >, in his
+          >Measured by a Hugging Face engineer. See the
           <a
             href="https://github.com/ggml-org/llama.cpp/pull/28069#pullrequestreview-5935191175"
             >llama.cpp review</a
@@ -103,8 +100,8 @@
         >
       </figure>
       <p>
-        Pascal checked the audio decoder against a reference calculation in
-        32-bit precision. He reported the same precision as before and
+        The engineer checked the audio decoder against a reference calculation
+        in 32-bit precision. He reported the same precision as before and
         <a
           href="https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
           >shipped the kernel in his audio projects</a
