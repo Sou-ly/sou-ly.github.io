@@ -68,7 +68,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="style.css?v=9" />
+    <link rel="stylesheet" href="style.css?v=10" />
   </head>
   <body>
     <header id="top">
@@ -86,8 +86,8 @@
       </p>
       <p class="bio">
         ACE-Step decoded three songs in 1.9 seconds on an Apple M5 Max with my
-        GPU kernel in llama.cpp. The previous direct convolution kernel took
-        25.3 seconds.
+        <a href="notes/llama-cpp-metal/">GPU kernel in llama.cpp</a>. The
+        previous direct convolution kernel took 25.3 seconds.
         <a
           href="https://github.com/ggml-org/llama.cpp/pull/28069#pullrequestreview-5935191175"
           >A Hugging Face engineer</a
@@ -139,11 +139,11 @@
             </p>
             <p class="venue">AAAI 2027 · In collaboration with AMD</p>
             <p>
-              We recovered 78% of the accuracy lost going from 3 to 2 bits per
-              weight. At 2.2 bits per weight, we could afford to give one weight
-              in five an extra bit. We used the original model’s predictions to
-              decide which groups of weights needed it most. The 78% is the
-              median across five Qwen3 models and four quantizers.
+              We learned a bit-width for each output channel by minimizing the
+              KL divergence between the full-precision and quantized models’
+              next-token distributions. At 2.2 bits per weight, QUOTA recovered
+              a median of 78% of the zero-shot accuracy lost from 3-bit to 2-bit
+              quantization across five Qwen3 models and four quantizers.
             </p>
             <div class="links">
               <a href="papers/quota/">Abstract</a
@@ -176,11 +176,11 @@
               MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
             </p>
             <p>
-              4.5 bits per weight got us almost the same accuracy as 6.25 on two
-              of Google’s Gemma models. The task was to guess the last word of a
-              passage. Instead of giving every layer the same number of bits, we
-              gave a solver the chip’s memory limit and let it choose the
-              precision of each layer.
+              We used an interior-point method to select an MXFP format for each
+              layer under an explicit memory constraint. With a budget of 4.5
+              bits per weight, Gemma-2B and Gemma-3-1B-it nearly matched the
+              zero-shot LAMBADA accuracy of uniform MXFP6 (6.25 bits per
+              weight).
             </p>
             <div class="links">
               <a href="papers/bit-allocation/">Abstract</a
@@ -192,6 +192,34 @@
             </div>
           </div>
         </article>
+      </section>
+      <section id="work">
+        <h2>Open source</h2>
+        <dl>
+          <dt>
+            llama.cpp
+            <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+              >#28069</a
+            >
+          </dt>
+          <dd>Optimized Metal 2D convolution, up to 18× faster on Apple M5.</dd>
+          <dt>
+            llama.cpp
+            <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
+              >#21565</a
+            >
+          </dt>
+          <dd>
+            Added Metal depthwise convolution, 2.5–329× faster than the M5 CPU.
+          </dd>
+          <dt>
+            OpenRAVE
+            <a href="https://github.com/rdiankov/openrave/pull/1584">#1584</a>
+          </dt>
+          <dd>
+            Added a flag to mark container bases that cannot support a load.
+          </dd>
+        </dl>
       </section>
       <section id="experience">
         <h2>Experience</h2>
@@ -238,104 +266,6 @@
           </dd>
         </dl>
       </section>
-      <section id="work">
-        <h2>Open source</h2>
-        <dl>
-          <dt>
-            <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-              >llama.cpp</a
-            >
-          </dt>
-          <dd>
-            Up to 18× faster 2D convolution on Apple M5. I rewrote the Metal
-            kernel to process small groups of pixels at a time, so the GPU no
-            longer needs to store a full matrix of overlapping image patches.
-            <div class="links">
-              <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
-                >Merged PR #28069 and benchmarks</a
-              >
-              <a href="notes/llama-cpp-metal/">How the kernel works</a>
-            </div>
-          </dd>
-          <dt>
-            <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
-              >llama.cpp</a
-            >
-          </dt>
-          <dd>
-            2.5× to 329× faster than the CPU in my Apple M5 benchmarks. I added
-            Metal support for depthwise convolution, an operation that applies a
-            separate filter to each input channel in models such as MobileNet
-            and EfficientNet.
-            <div class="links">
-              <a href="https://github.com/ggml-org/llama.cpp/pull/21565"
-                >Merged PR #21565 and benchmarks</a
-              >
-            </div>
-          </dd>
-          <dt>
-            <a href="https://github.com/rdiankov/openrave/pull/1584"
-              >OpenRAVE</a
-            >
-          </dt>
-          <dd>
-            I added a way to tell OpenRAVE’s packing planner which parts of a
-            container can support a load. Think of a pallet with gaps between
-            the boards. A box can span a gap, but its feet need to rest on wood.
-            <div class="links">
-              <a href="https://github.com/rdiankov/openrave/pull/1584"
-                >Merged PR #1584</a
-              >
-            </div>
-          </dd>
-        </dl>
-      </section>
-      <section id="portfolio">
-        <h2>Portfolio</h2>
-        <dl>
-          <dt>
-            <a href="https://github.com/Sou-ly/VLIW-scheduler">VLIW compiler</a>
-          </dt>
-          <dd>
-            I wrote a compiler backend in Rust that schedules up to five
-            instructions per clock cycle. It overlaps successive loop iterations
-            to keep the processor busy.
-          </dd>
-          <dt><a href="https://github.com/Sou-ly/tinyC">tinyC</a></dt>
-          <dd>
-            I’m writing a C compiler in C. It already emits x86-64 assembly. The
-            goal is to get it to compile itself.
-          </dd>
-          <dt><a href="https://github.com/Sou-ly/microgpt">microgpt</a></dt>
-          <dd>
-            I wanted to see how much code it takes to build a small GPT without
-            PyTorch. I wrote the tensor operations and automatic differentiation
-            in C++.
-          </dd>
-          <dt>
-            <a href="https://github.com/Sou-ly/tiny-rasterizer"
-              >tiny-rasterizer</a
-            >
-          </dt>
-          <dd>
-            I built a 3D renderer in C++ to understand how a triangle ends up as
-            pixels on a screen.
-          </dd>
-          <dt><a href="https://github.com/Sou-ly/Rigel">Rigel</a></dt>
-          <dd>
-            A teammate and I built a night sky simulator in JavaFX. Pick a
-            location and fast-forward through the night to watch the stars and
-            planets move across the sky.
-          </dd>
-          <dt>
-            <a href="https://github.com/LesGolems/RateMyEPFL">RateMyEPFL</a>
-          </dt>
-          <dd>
-            We built an Android app for students to share reviews at EPFL. I
-            worked on the chat interface.
-          </dd>
-        </dl>
-      </section>
       <section id="education">
         <h2>Education</h2>
         <dl>
@@ -346,6 +276,11 @@
           </dd>
         </dl>
       </section>
+      <nav id="portfolio" aria-label="More work">
+        <a href="portfolio/"
+          >Project portfolio · Compilers, machine learning and graphics →</a
+        >
+      </nav>
     </main>
     <footer>
       <a href="mailto:sou.bdh74@gmail.com">sou.bdh74@gmail.com</a

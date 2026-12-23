@@ -10,7 +10,8 @@ Open the edit link above while signed in. Search for a sentence, change it, then
 |---|---|
 | Bio, affiliations and profile links | The header of [index.html](index.html). Update the description in the head when affiliations change. |
 | Papers | Copy an article inside the papers section. Change the title, authors, venue, results and links. Upload the public PDF and thumbnail to [assets](assets/). Copy a page in papers/, update its abstract, author and citation metadata, and list the page in sitemap.xml. |
-| Projects or jobs | Edit the matching dt and dd pair in index.html. |
+| Open source or jobs | Edit the matching dt and dd pair in [index.html](index.html). |
+| Portfolio projects | Edit the matching dt and dd pair in [portfolio/index.html](portfolio/index.html). |
 | Résumé | Replace assets/souleyman-boudouh.pdf with the public copy and increment the version in both résumé links. |
 | Portrait or social preview | Replace assets/profile.jpg or assets/preview.png. These are static images. |
 | Typography and layout | [style.css](style.css) |

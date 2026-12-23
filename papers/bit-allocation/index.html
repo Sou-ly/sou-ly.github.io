@@ -95,10 +95,11 @@
       </p>
       <nav><a href="../../assets/bit-allocation.pdf">Read PDF</a></nav>
       <p class="summary">
-        Suppose a chip has just enough memory for an average of 4.5 bits per
-        weight. Some layers can get by with four bits. Others need six. We
-        wanted to give the solver the memory limit once and have it tell us
-        which layers could afford six.
+        We formulated layer-wise mixed-precision quantization as a constrained
+        neural architecture search. A logarithmic barrier keeps the search
+        within the memory budget as the optimizer selects MXFP formats for
+        individual layers. We evaluated the resulting allocations on Llama,
+        Gemma and Qwen models using as few as 128 calibration samples.
       </p>
       <section>
         <h2>Abstract</h2>

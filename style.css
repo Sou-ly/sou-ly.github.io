@@ -335,3 +335,16 @@ small {
 .note h2:not(:first-child) {
   margin-top: 34px;
 }
+
+#portfolio {
+  margin-top: 36px;
+}
+#work dl {
+  row-gap: 10px;
+}
+#work dt {
+  font-size: 15px;
+}
+#work dt a {
+  font-weight: 400;
+}

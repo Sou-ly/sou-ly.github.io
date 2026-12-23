@@ -109,11 +109,11 @@
         ><a href="https://github.com/Sou-ly/QUOTA">Code and benchmarks</a>
       </nav>
       <p class="summary">
-        Say you have five weights and enough memory for eleven bits. You can
-        give each weight two bits. Which one gets the bit left over? In QUOTA we
-        make that choice for whole groups of weights, called output channels. We
-        use the original model’s predictions to tell us where that extra bit
-        helps most.
+        We quantized the model once per candidate bit-width and froze the
+        resulting weights. On 128 calibration sequences, we optimized
+        per-channel gates to minimize next-token KL divergence from the
+        full-precision teacher. We used an augmented Lagrangian to control the
+        average bit-width during training and enforced the budget at export.
       </p>
       <section>
         <h2>Abstract</h2>
@@ -144,11 +144,10 @@
       <section>
         <h2>Inference performance</h2>
         <p>
-          74.2 tokens per second, up from 56.6. We timed how fast Qwen3-8B could
-          write one answer on an NVIDIA A100. At a budget of 2.1 bits per
-          weight, our CUDA kernel with QuaRot was 31% faster than the 16-bit
-          model. When we asked for four answers at once, the 16-bit model was
-          slightly faster.
+          On an NVIDIA A100, our fused CUDA kernel decoded Qwen3-8B at 74.2
+          tokens/s versus 56.6 tokens/s for FP16 at batch size 1. That’s a 31%
+          throughput gain with QuaRot at a target of 2.1 bits per weight. At
+          batch size 4, FP16 was slightly faster.
         </p>
         <nav>
           <a href="../../assets/quota.pdf#page=7">Table 5</a
