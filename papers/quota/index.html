@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://sou-ly.github.io/papers/quota/" />
     <meta
       name="description"
-      content="QUOTA learns how to distribute a fixed precision budget across output channels in large language models using a full-precision teacher."
+      content="QUOTA recovered a median 78% of accuracy lost from 3-bit to 2-bit quantization across 20 Qwen3 configurations. Souleyman Boudouh et al., AAAI 2027 with AMD."
     />
     <meta
       property="og:title"
@@ -17,7 +17,7 @@
     />
     <meta
       property="og:description"
-      content="QUOTA learns how to distribute a fixed precision budget across output channels in large language models using a full-precision teacher."
+      content="QUOTA recovered a median 78% of accuracy lost from 3-bit to 2-bit quantization across 20 Qwen3 configurations. Souleyman Boudouh et al., AAAI 2027 with AMD."
     />
     <meta property="og:url" content="https://sou-ly.github.io/papers/quota/" />
     <meta
@@ -103,7 +103,7 @@
         Souleyman Boudouh, Simla Burcu Harma, Alireza Khodamoradi, Abdulrahman
         Mahmoud, Songheng Yin, Kristof Denolf, Babak Falsafi
       </p>
-      <p class="venue">AAAI 2027 · Accepted, main technical track</p>
+      <p class="venue">AAAI 2027 · In collaboration with AMD</p>
       <nav>
         <a href="../../assets/quota.pdf">Read PDF</a
         ><a href="https://github.com/Sou-ly/QUOTA">Code and benchmarks</a>
@@ -133,6 +133,22 @@
           our fused kernels achieve 1.15–1.56× the decoding throughput of FP16
           for single-sequence inference.
         </p>
+      </section>
+      <section>
+        <h2>Inference performance</h2>
+        <p>
+          <strong>74.2 tokens per second, up from 56.6</strong> for FP16 on a
+          single NVIDIA A100. That’s a 31% increase in decoding throughput for
+          Qwen3-8B with QuaRot at a nominal 2.1 bits per weight. With four
+          sequences per batch, the same family of fused CUDA kernels ran
+          slightly slower than FP16.
+        </p>
+        <nav>
+          <a href="../../assets/quota.pdf#page=7">Table 5</a
+          ><a href="https://github.com/Sou-ly/QUOTA/tree/main/kernels"
+            >Reproduce the benchmarks</a
+          >
+        </nav>
       </section>
     </main>
   </body>

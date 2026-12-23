@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Optimizing 2D convolution in llama.cpp on Apple Silicon | Souleyman
+      Boudouh
+    </title>
+    <link
+      rel="canonical"
+      href="https://sou-ly.github.io/notes/llama-cpp-metal/"
+    />
+    <meta
+      name="description"
+      content="How a Metal GPU kernel cut ACE-Step decoding from 25.3 seconds to 1.9 seconds on an Apple M5 Max, with independent benchmarks from a Hugging Face engineer."
+    />
+    <meta
+      property="og:title"
+      content="Optimizing 2D convolution in llama.cpp on Apple Silicon"
+    />
+    <meta
+      property="og:description"
+      content="How a Metal GPU kernel cut ACE-Step decoding from 25.3 seconds to 1.9 seconds on an Apple M5 Max, with independent benchmarks from a Hugging Face engineer."
+    />
+    <meta
+      property="og:url"
+      content="https://sou-ly.github.io/notes/llama-cpp-metal/"
+    />
+    <meta
+      property="og:image"
+      content="https://sou-ly.github.io/assets/metal-preview.png"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "headline": "Optimizing 2D convolution in llama.cpp on Apple Silicon",
+        "description": "How a Metal GPU kernel cut ACE-Step decoding from 25.3 seconds to 1.9 seconds on an Apple M5 Max, with independent benchmarks from a Hugging Face engineer.",
+        "url": "https://sou-ly.github.io/notes/llama-cpp-metal/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://sou-ly.github.io/#souley",
+          "name": "Souleyman Boudouh",
+          "url": "https://sou-ly.github.io/"
+        },
+        "citation": [
+          "https://github.com/ggml-org/llama.cpp/pull/28069",
+          "https://github.com/ggml-org/llama.cpp/pull/28069#pullrequestreview-5935191175",
+          "https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
+        ]
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css?v=7" />
+  </head>
+  <body class="publication note">
+    <a href="../../#work">← Souleyman Boudouh / Open source</a>
+    <main>
+      <h1>Optimizing 2D convolution in llama.cpp on Apple Silicon</h1>
+      <p>
+        <strong>Three 87-second songs decoded in 1.9 seconds.</strong> On an
+        Apple M5 Max, the same ACE-Step workload had taken 25.3 seconds with the
+        old direct convolution kernel. But the code people were actually using
+        took 6.3 seconds. That was the time to beat.
+      </p>
+      <figure>
+        <figcaption>
+          ACE-Step VAE · Decode time on M5 Max · Lower is better
+        </figcaption>
+        <div class="plot">
+          <span>Old direct kernel</span><i style="--value: 100%"></i
+          ><b>25.3 s</b> <span>im2col + matmul</span
+          ><i style="--value: 24.9%"></i><b>6.3 s</b>
+          <span>My Metal kernel</span><i style="--value: 7.51%"></i><b>1.9 s</b>
+        </div>
+        <small
+          >Measured by
+          <a href="https://github.com/ServeurpersoCom"
+            >Pascal, a Hugging Face engineer</a
+          >, in his
+          <a
+            href="https://github.com/ggml-org/llama.cpp/pull/28069#pullrequestreview-5935191175"
+            >llama.cpp review</a
+          >.</small
+        >
+      </figure>
+      <p>
+        Against the faster alternative, the new kernel was
+        <strong>3.3× faster</strong>. Pascal checked the output against a 32-bit
+        floating-point reference and reported the same precision. He later
+        <a
+          href="https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
+          >shipped the change in his audio projects</a
+        >.
+      </p>
+      <section>
+        <h2>Where the time goes</h2>
+        <p>
+          To compute one output pixel, a convolution reads a small window of
+          neighboring input values. Move over one pixel and much of that window
+          is the same. The im2col approach copies those overlapping windows into
+          a temporary matrix so the GPU can multiply them by the filters.
+        </p>
+        <p>
+          I kept the matrix multiplication and changed where the temporary data
+          lives. Each Metal threadgroup gathers the inputs for its own tile
+          directly into shared memory. The GPU’s SIMD-group matrix instructions
+          multiply that tile by the weights. There’s no need to write out a full
+          matrix of overlapping windows first.
+        </p>
+        <p>
+          I used 16-bit inputs and accumulated the sums in 32 bits. For 32 or
+          fewer output channels, I switched the tile from 64 channels by 32
+          pixels to 32 channels by 64 pixels. That lets the same threadgroup
+          cover more pixels when there are fewer filters to apply.
+        </p>
+      </section>
+      <section>
+        <h2>Why the pull request says 18×</h2>
+        <p>
+          My
+          <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+            >Apple M5 tests</a
+          >
+          timed a single convolution against the old direct kernel. Speedups
+          ranged from 2.2× to about 18× depending on the input and filter
+          shapes. The audio test above measured a whole decoder on an M5 Max.
+          The two figures answer different questions.
+        </p>
+        <p>
+          To repeat the kernel comparison, build llama.cpp with Metal on Apple
+          Silicon at baseline commit
+          <a href="https://github.com/ggml-org/llama.cpp/commit/9723942ad"
+            >9723942ad</a
+          >
+          and again with
+          <a href="https://github.com/ggml-org/llama.cpp/pull/28069/files"
+            >PR #28069</a
+          >. Use the same machine and build settings for both runs.
+        </p>
+        <pre><code>test-backend-ops test -b MTL0 -o CONV_2D
+test-backend-ops perf -b MTL0 -o CONV_2D</code></pre>
+      </section>
+    </main>
+    <footer>
+      <a href="../../">Souleyman Boudouh</a
+      ><a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+        >Merged PR #28069</a
+      >
+    </footer>
+  </body>
+</html>

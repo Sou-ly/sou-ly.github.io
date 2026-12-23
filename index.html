@@ -3,21 +3,19 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>
-      Souleyman Boudouh — ML Performance &amp; Hardware–Software Co-Design
-    </title>
+    <title>Souleyman Boudouh — ML Performance &amp; GPU Inference</title>
     <link rel="canonical" href="https://sou-ly.github.io/" />
     <meta
       name="description"
-      content="Souleyman Boudouh, ML performance and hardware–software co-design in Tokyo. LLM quantization, GPU kernels for llama.cpp and inference systems at BlinkToon."
+      content="Souleyman Boudouh, ML performance engineer in Tokyo. LLM quantization with AMD (AAAI 2027), llama.cpp GPU kernels on Apple Silicon and hardware–software co-design."
     />
     <meta
       property="og:title"
-      content="Souleyman Boudouh — ML Performance &amp; Hardware–Software Co-Design"
+      content="Souleyman Boudouh — ML Performance &amp; GPU Inference"
     />
     <meta
       property="og:description"
-      content="Souleyman Boudouh, ML performance and hardware–software co-design in Tokyo. LLM quantization, GPU kernels for llama.cpp and inference systems at BlinkToon."
+      content="Souleyman Boudouh, ML performance engineer in Tokyo. LLM quantization with AMD (AAAI 2027), llama.cpp GPU kernels on Apple Silicon and hardware–software co-design."
     />
     <meta property="og:url" content="https://sou-ly.github.io/" />
     <meta
@@ -36,27 +34,41 @@
           "alternateName": "Sou-ly",
           "url": "https://sou-ly.github.io/",
           "image": "https://sou-ly.github.io/assets/profile.jpg",
-          "jobTitle": "Systems Engineer",
-          "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "EPFL"
-          },
+          "jobTitle": "ML Performance Engineer",
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "EPFL" },
           "sameAs": [
             "https://github.com/Sou-ly",
             "https://www.linkedin.com/in/souleyman-boudouh-8903b8235",
             "https://scholar.google.com/citations?user=BFx_SS8AAAAJ"
           ],
           "knowsAbout": [
-            "ML performance",
-            "Hardware-software co-design",
-            "Neural network quantization",
-            "GPU programming",
+            "ML performance engineering",
+            "Hardware–software co-design",
+            "LLM inference optimization",
+            "Post-training quantization",
+            "GPU kernels",
+            "Metal",
+            "CUDA",
+            "C++",
             "Robot motion planning"
+          ],
+          "description": "ML performance engineer in Tokyo working on LLM inference, GPU kernels and hardware–software co-design.",
+          "subjectOf": [
+            {
+              "@type": "ScholarlyArticle",
+              "url": "https://sou-ly.github.io/papers/quota/",
+              "name": "QUOTA: Quantization of Output Channels via Teacher-Distilled Allocation"
+            },
+            {
+              "@type": "ScholarlyArticle",
+              "url": "https://sou-ly.github.io/papers/bit-allocation/",
+              "name": "Constrained bit allocation for neural networks"
+            }
           ]
         }
       }
     </script>
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
   </head>
   <body>
     <header id="top">
@@ -73,10 +85,16 @@
         <span>·</span> ex-AMD <span>·</span> EPFL
       </p>
       <p class="bio">
-        I work on ML performance and hardware–software co-design in Tokyo. I
-        study which channels in a language model need an extra bit of precision
-        and write Metal kernels for llama.cpp on Apple Silicon. At Mujin, I
-        optimize C++ motion planning for industrial robots.
+        My llama.cpp kernel cut audio decoding from
+        <a href="notes/llama-cpp-metal/"
+          ><strong>25.3 to 1.9 seconds</strong></a
+        >
+        in a <span style="white-space: nowrap">Hugging Face</span> engineer’s benchmark on an Apple M5 Max.
+      </p>
+      <p class="bio">
+        I’m an ML performance engineer in Tokyo. I work on hardware–software
+        co-design for LLM inference, from low-bit quantization to CUDA and Metal
+        kernels.
       </p>
       <nav id="contact" aria-label="Contact and profiles">
         <a href="mailto:sou.bdh74@gmail.com">Email</a>
@@ -87,7 +105,7 @@
         <a href="https://linkedin.com/in/souleyman-boudouh-8903b8235"
           >LinkedIn</a
         >
-        <a href="assets/souleyman-boudouh.pdf?v=3">Résumé</a>
+        <a href="assets/souleyman-boudouh.pdf?v=4">Résumé</a>
       </nav>
     </header>
     <main>
@@ -112,17 +130,23 @@
               <strong>S. Boudouh</strong>, S. B. Harma, A. Khodamoradi, A.
               Mahmoud, S. Yin, K. Denolf, B. Falsafi
             </p>
-            <p class="venue">AAAI 2027 · Accepted, main technical track</p>
+            <p class="venue">
+              <strong>AAAI 2027</strong> · In collaboration with AMD
+            </p>
             <p>
-              QUOTA learns which output channels need an extra bit. At a nominal
-              budget of 2.2 bits per weight, it recovered a median 78% of the
-              accuracy lost going from 3 to 2 bits across 20 Qwen3
-              configurations.
+              <strong>We recovered 78% of the accuracy lost</strong> when
+              compressing models from 3 to 2 bits per weight, using just 0.2
+              extra bits on average. That’s the median across 20 Qwen3
+              configurations. QUOTA learns which output channels benefit most
+              from higher precision.
             </p>
             <div class="links">
               <a href="papers/quota/">Abstract</a
               ><a href="assets/quota.pdf" aria-label="QUOTA paper PDF">PDF</a
-              ><a href="https://github.com/Sou-ly/QUOTA">Code</a>
+              ><a href="https://github.com/Sou-ly/QUOTA">Code</a
+              ><a href="https://github.com/Sou-ly/QUOTA/tree/main/kernels"
+                >CUDA benchmarks</a
+              >
             </div>
           </div>
         </article>
@@ -147,10 +171,10 @@
               MLArchSys Workshop at ISCA 2025 · Oral presentation and poster
             </p>
             <p>
-              We used an interior-point solver to choose each layer’s precision
-              in a single run. On Llama, Gemma and Qwen models, we could target
-              budgets such as 4.25 bits per weight with as few as 128
-              calibration samples.
+              <strong>4.5 bits per weight instead of 6.25</strong>, with nearly
+              the same next-word prediction accuracy for two Gemma models on
+              LAMBADA. We used constrained optimization to choose each layer’s
+              precision without retraining the model.
             </p>
             <div class="links">
               <a href="papers/bit-allocation/">Abstract</a
@@ -172,18 +196,19 @@
             >
           </dt>
           <dd>
-            I rewrote the Metal kernel for 2D convolution using Apple’s GPU
-            matrix units. On an M5, the kernel ran up to 18× faster. A developer
-            who shipped the change
+            <strong>Up to 18× faster 2D convolution</strong> on Apple M5. I
+            rewrote the Metal kernel to use the GPU’s matrix units.
+            <a href="https://github.com/ServeurpersoCom"
+              >Pascal, a Hugging Face engineer</a
+            >,
             <a
               href="https://github.com/ggml-org/llama.cpp/pull/28069#issuecomment-6944376119"
-              >timed decoding an 87-second song</a
+              >shipped it in his audio projects</a
             >
-            on an M5 Max. With ACE-Step, the time fell from 6.96 seconds using
-            im2col to 2.46 seconds with my kernel, including model load. I also
-            added depthwise convolution support.
+            after testing it on models including Qwen3-TTS and ACE-Step.
             <div class="links">
-              <a href="https://github.com/ggml-org/llama.cpp/pull/28069"
+              <a href="notes/llama-cpp-metal/">Benchmarks</a
+              ><a href="https://github.com/ggml-org/llama.cpp/pull/28069"
                 >Merged PR #28069</a
               ><a href="https://github.com/ggml-org/llama.cpp/pull/21565"
                 >Merged PR #21565</a
@@ -196,9 +221,12 @@
             >
           </dt>
           <dd>
-            I extended the geometry model and Python bindings so packing
-            planners can distinguish between a container’s floor and the
-            supports inside it.
+            <strong
+              >Packing planners can now place loads on raised supports</strong
+            >
+            without assuming the floor beneath them can bear weight. I added
+            that distinction to OpenRAVE’s C++ geometry model, JSON format and
+            Python bindings.
             <div class="links">
               <a href="https://github.com/rdiankov/openrave/pull/1584"
                 >Merged PR #1584</a
@@ -235,16 +263,20 @@
           <dd>Systems Software Engineer, Core Search · Tokyo, January 2027</dd>
           <dt>Mujin</dt>
           <dd>
-            Robotics System Engineer · Tokyo, 2024 and 2026<br />I doubled
-            packing throughput by improving memory locality in the C++ planner
-            and led work on multimodal inference on NVIDIA GPUs.
+            <strong>2× the packing throughput</strong> after I changed the
+            memory layout in the C++ planner. I also led work on multimodal
+            inference for industrial robots using NVIDIA GPUs.<small
+              >Robotics System Engineer · Tokyo, 2024 and 2026</small
+            >
           </dd>
           <dt>AMD</dt>
           <dd>
-            AI Hardware Research Intern · Dublin, 2023<br />I tested
-            low-precision formats on language models up to 70B parameters and
-            developed a method to allocate bits across layers under a chip’s
-            memory limit.
+            <strong>Up to 82% smaller models</strong> while retaining over 99.5%
+            of baseline accuracy. I tested low-precision formats on models up to
+            70B parameters and chose each layer’s precision to fit the chip’s
+            memory budget.<small
+              >AI Hardware Research Intern · Dublin, 2023</small
+            >
           </dd>
         </dl>
         <h2>Startup experience</h2>
@@ -256,11 +288,12 @@
             >
           </dt>
           <dd>
-            Founding Engineer · November 2024 – December 2025<br />As one of
-            three engineers, I fine-tuned image and video diffusion models and
-            deployed quantized inference to reduce GPU costs. We grew the
-            animated comics app from zero to over 100,000 monthly active users
-            by the time I left.
+            <strong>From zero to 100,000+ monthly active users</strong> by the
+            time I left. As one of three engineers building the animated comics
+            app, I fine-tuned image and video diffusion models with LoRA in
+            PyTorch and deployed quantized inference to lower GPU costs.<small
+              >Founding Engineer · November 2024 – December 2025</small
+            >
           </dd>
         </dl>
         <h2>Education</h2>
@@ -275,7 +308,7 @@
     </main>
     <footer>
       <a href="mailto:sou.bdh74@gmail.com">sou.bdh74@gmail.com</a
-      ><a href="assets/souleyman-boudouh.pdf?v=3" download
+      ><a href="assets/souleyman-boudouh.pdf?v=4" download
         >Download résumé (PDF)</a
       >
     </footer>
