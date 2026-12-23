@@ -178,11 +178,6 @@ footer {
   .role {
     font-size: 14px;
   }
-  .role span:first-of-type {
-    display: block;
-    height: 0;
-    overflow: hidden;
-  }
   nav {
     font-size: 14px;
     column-gap: 15px;
