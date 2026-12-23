@@ -261,6 +261,7 @@ header {
   text-decoration-color: #a9c6dd;
   text-underline-offset: 3px;
 }
+#experience dd p,
 small {
   display: block;
   color: #575e65;
