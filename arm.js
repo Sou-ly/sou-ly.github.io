@@ -139,6 +139,7 @@ let size = 2,
   depth,
   im,
   dirty = true;
+const buffer = document.createElement("canvas");
 function resize() {
   size = Math.max(
     1.62,
@@ -245,7 +246,7 @@ function render() {
   buffer.getContext("2d").putImageData(im, 0, 0);
   ctx.drawImage(buffer, 0, 0, 600, 500);
 }
-const buffer = document.createElement("canvas"),
+const 
   btn = document.querySelector("#play");
 function sync() {
   btn.dataset.active = active;
